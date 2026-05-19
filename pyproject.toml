@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "github-repo-grader"
+version = "0.1.0"
+description = "Python-based GitHub repository grading tool for graduate distributed systems final projects."
+requires-python = ">=3.11"
+dependencies = [
+  "PyGithub>=2.3.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0.0",
+]
+
+[tool.setuptools]
+py-modules = ["grade_repo"]
+
+[tool.setuptools.packages.find]
+include = ["collectors*", "analyzers*", "scoring*", "reporting*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
